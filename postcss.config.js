@@ -1,6 +1,6 @@
 module.exports = {
   plugins: [
-    require('postcss-preset-env'),
-    require("tailwindcss")
+    'postcss-preset-env',
+    'tailwindcss'
   ]
 };

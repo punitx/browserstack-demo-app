@@ -5,7 +5,6 @@ import Link from 'next/link';
 import store2 from 'store2';
 const { jsPDF } = require("jspdf");
 import 'jspdf-autotable'
-import '../checkout/style.scss';
 
 const CheckOut = ({ cartTotal }) => {
   const [cartProducts, setCartProducts] = useState([]);

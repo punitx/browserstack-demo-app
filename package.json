@@ -3,9 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "dev": "NODE_OPTIONS='--openssl-legacy-provider' next dev",
+    "build": "NODE_OPTIONS='--openssl-legacy-provider' next build",
+    "start": "next start",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report"
   },
   "dependencies": {
     "@material-ui/core": "^4.11.0",
@@ -40,5 +45,8 @@
     "swagger-ui-react": "^3.52.3",
     "tailwindcss": "^1.9.6",
     "webpack": "^4.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.53.0"
   }
 }

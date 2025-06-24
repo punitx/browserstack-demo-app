@@ -1,10 +1,79 @@
 {
-  "type": "node",
-  "request": "launch",
-  "name": "Launch via NPM",
-  "runtimeExecutable": "${workspaceFolder}\\node_modules\\.bin\\next",
-  "port": 9229,
-  "env": {
-    "NODE_OPTIONS": "--inspect"
-  }
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Specific Playwright Test",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/.bin/playwright",
+      "args": [
+        "test",
+        "tests/TC-CART-001.spec.ts",
+        "--headed",
+        "--debug"
+      ],
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "env": {
+        "PWDEBUG": "1"
+      }
+    },
+    {
+      "name": "Debug All Playwright Tests",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/.bin/playwright",
+      "args": [
+        "test",
+        "--headed",
+        "--debug"
+      ],
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "env": {
+        "PWDEBUG": "1"
+      }
+    },
+    {
+      "name": "Debug Current File (if .spec.ts)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/.bin/playwright",
+      "args": [
+        "test",
+        "${relativeFile}",
+        "--headed",
+        "--debug"
+      ],
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "env": {
+        "PWDEBUG": "1"
+      }
+    },
+    {
+      "name": "Debug Playwright Test (VS Code Breakpoints)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/.bin/playwright",
+      "args": [
+        "test",
+        "tests/TC-CART-001.spec.ts",
+        "--headed"
+      ],
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "stopOnEntry": false,
+      "runtimeArgs": ["--inspect-brk=0"]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Launch Next.js Server",
+      "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/next",
+      "env": {
+        "NODE_OPTIONS": "--inspect"
+      }
+    }
+  ]
 }

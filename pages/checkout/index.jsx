@@ -159,7 +159,7 @@ const CheckOut = ({ cartTotal, cartProducts, emptyCart, resetCartTotal }) => {
                       <li id={cartProduct.id} key={cartProduct.id} className="productList-item is-visible">
                         <div className="product">
                           <figure className="product-column product-figure">
-                            <img alt={cartProduct.title} src={require(`../../public/static/${cartProduct.sku}`)} />
+                            <img alt={cartProduct.title} src={`/static/${cartProduct.sku}`} />
                           </figure>
                           <div className="product-column product-body">
                             <h5 className="product-title optimizedCheckout-contentPrimary">

@@ -1,4 +1,5 @@
 import ordersData from '../../src/constants/orders.json';
+const { getOrdersByUser, getAllOrders } = require('../../src/services/database');
 
 /**
  * @swagger
@@ -16,16 +17,33 @@ import ordersData from '../../src/constants/orders.json';
  *       404:
  *         description: No orders found
  */
-export default (req, res) => {
+export default async (req, res) => {
   const userName = req.query['userName'];
 
-  // Set 5 product as fav
-  if (userName === 'existing_orders_user') {
-    const orders = ordersData.orders
-    res.statusCode = 200;
-    res.json({ orders });
-  } else {
-    res.statusCode = 404;
-    res.json({ message: 'No orders found' });
+  try {
+    if (userName === 'existing_orders_user') {
+      // Return demo orders for existing_orders_user
+      const orders = ordersData.orders;
+      res.statusCode = 200;
+      res.json({ orders });
+    } else if (userName) {
+      // Get orders from SQLite database for the specific user
+      const userOrders = await getOrdersByUser(userName);
+      
+      if (userOrders && userOrders.length > 0) {
+        res.statusCode = 200;
+        res.json({ orders: userOrders });
+      } else {
+        res.statusCode = 404;
+        res.json({ message: 'No orders found' });
+      }
+    } else {
+      res.statusCode = 400;
+      res.json({ message: 'Username is required' });
+    }
+  } catch (error) {
+    console.error('Error fetching orders:', error);
+    res.statusCode = 500;
+    res.json({ message: 'Internal server error' });
   }
 };

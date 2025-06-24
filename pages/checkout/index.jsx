@@ -14,30 +14,37 @@ const CheckOut = ({ cartTotal, cartProducts, emptyCart, resetCartTotal }) => {
   const handleFormSubmit = e => {
     e.preventDefault();
     userName = store2.session.get('username');
+    
+    const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+    const today = new Date();
+    
+    const orderData = {
+      orderDate: today.toLocaleDateString("en-US", dateOptions),
+      total: cartTotal.totalPrice,
+      deliveryDate: today.toLocaleDateString("en-US", dateOptions),
+      items: cartProducts.map((cartProduct, index) => ({
+        sku: cartProduct.sku,
+        title: cartProduct.title,
+        id: index + 10,
+        price: cartProduct.price * cartProduct.quantity,
+        description: cartProduct.title,
+        quantity: cartProduct.quantity
+      }))
+    };
+
     axios.post('/api/checkout', {
-      userName
-    }).then((data) => {
-      let userOrders = store2.session.get('userOrders') || [];
+      userName,
+      orderData
+    }).then((response) => {
+      // Still keep session data for confirmation page
       store2.session.set('confirmationProducts', cartProducts);
       store2.session.set('confirmationTotal', cartTotal);
+      
+      // Clear cart
       emptyCart();
       resetCartTotal();
-      const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-      const today = new Date();
-      userOrders.push({
-        "id": Math.floor(Math.random() * 1000) + 1,
-        "orderDate": today.toLocaleDateString("en-US", dateOptions),
-        "total": cartTotal.totalPrice,
-        "deliveryDate": today.toLocaleDateString("en-US", dateOptions),
-        "items": cartProducts.map((cartProduct, index) => ({
-          "sku": cartProduct.sku,
-          "title": cartProduct.title,
-          "id": index + 10,
-          "price": cartProduct.price * cartProduct.quantity,
-          "description": cartProduct.title
-        }))
-      });
-      store2.session.set('userOrders', userOrders);
+      
+      // Navigate to confirmation
       Router.replace('/confirmation');
     }).catch((err) => {
       console.log(err);

@@ -10,6 +10,7 @@ const Orders = ({ }) => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const userName = store2.session.get('username');
+  
   useEffect(() => {
     if(!userName) {
       Router.replace({
@@ -17,15 +18,16 @@ const Orders = ({ }) => {
         query: { orders: 'true' },
       });
     } else {
-      const userOrders = store2.session.get('userOrders') || [];
+      // Fetch orders only from the database
       axios.get('/api/orders', { params: { userName } })
       .then((res) => {
         const { orders } = res.data;
-        setOrders([...userOrders, ...orders]);
+        setOrders(orders || []);
         setLoading(false);
       })
       .catch((e) => {
-        setOrders([...userOrders]);
+        console.error('Error fetching orders:', e);
+        setOrders([]);
         setLoading(false);
       })
     }
@@ -85,7 +87,19 @@ const Orders = ({ }) => {
                               </div>
                               <div className="a-row a-size-base">
                                 <span className="a-color-secondary value">
-                                  ${order.total}
+                                  ${parseFloat(order.total).toFixed(2)}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="a-column a-span2">
+                              <div className="a-row a-size-mini">
+                                <span className="a-color-secondary label">
+                                  Order ID
+                                </span>
+                              </div>
+                              <div className="a-row a-size-base">
+                                <span className="a-color-secondary value">
+                                  #{order.id}
                                 </span>
                               </div>
                             </div>
@@ -127,7 +141,19 @@ const Orders = ({ }) => {
                                 <div className="a-fixed-left-grid-inner" style={{paddingLeft: '100px'}}>
                                   <div className="a-text-center a-fixed-left-grid-col a-col-left" style={{width: '100px', marginLeft: '-100px', float: 'left'}}>
                                     <div className="item-view-left-col-inner">
-                                      <img src={require(`../../public/static/${item.sku}`)} className="item-image" />
+                                      <div className="placeholder-image" style={{
+                                        width: '80px', 
+                                        height: '80px', 
+                                        backgroundColor: '#f0f0f0', 
+                                        border: '1px solid #ddd',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        fontSize: '12px',
+                                        color: '#666'
+                                      }}>
+                                        Product Image
+                                      </div>
                                     </div>
                                   </div>
                                   <div className="a-fixed-left-grid-col a-col-right" style={{paddingLeft: '1.5%', float: 'left'}}>
@@ -136,6 +162,9 @@ const Orders = ({ }) => {
                                     </div>
                                     <div className="a-row">
                                       <strong>Description:</strong> {item.description}
+                                    </div>
+                                    <div className="a-row">
+                                      <strong>Quantity:</strong> {item.quantity || 1}
                                     </div>
                                     <div className="a-row">
                                       <span className="a-size-small a-color-price">
